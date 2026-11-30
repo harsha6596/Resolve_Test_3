@@ -1,0 +1,44 @@
+autonomous-rdr-harness/
+│
+├── main.py
+├── config.py
+├── schemas.py
+├── orchestrator.py
+├── harness.py
+│
+├── specialists/
+│   ├── __init__.py
+│   ├── browser_agent.py
+│   ├── docs_agent.py
+│   ├── logs_agent.py
+│   └── database_agent.py
+│
+├── tools/
+│   ├── __init__.py
+│   ├── browser_tools.py
+│   ├── retrieval_tools.py
+│   ├── log_tools.py
+│   └── database_tools.py
+│
+├── data/
+│   ├── rdr.db
+│   ├── incidents.db
+│   ├── service_catalog.yaml
+│   ├── incidents/
+│   ├── logs/
+│   └── knowledge/
+│
+├── artifacts/
+│   ├── screenshots/
+│   ├── evidence/
+│   └── reports/
+│
+├── tests/
+│   ├── test_tools.py
+│   └── test_investigation.py
+│
+├── .env
+├── .env.example
+├── .gitignore
+├── requirements.txt
+└── README.md

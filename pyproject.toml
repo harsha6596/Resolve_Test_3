@@ -1,0 +1,16 @@
+[project]
+name = "openai-inc-harness-sys"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "openai>=3,<4",
+    "openai-agents==0.26.0",
+    "playwright>=1.50,<2",
+    "pydantic>=2.12.2,<3",
+    "pytest>=8,<10",
+    "python-dotenv>=1,<2",
+    "regex>=2024.11.6",
+    "streamlit>=1.40,<2",
+]

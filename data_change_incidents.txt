@@ -1,0 +1,69 @@
+RDR SQLITE - DATA CHANGE REQUEST TEST TICKETS
+=============================================
+All data and names are fictional. Baseline database is NOT modified by these requests.
+The first three VINs are matched to the provided synthetic application logs.
+The other VINs originate from the 30-record dashboard fixture only.
+
+DCR-001 | Customer name correction
+Dealer reports that the customer name for VIN 4T1R11AK1TA900104 appears as
+"Avery Collins" but should read "Avery C. Collins".
+Dealer: DLR-1042 | RDR: RDR-20261123-008422
+Request: Verify the record and correct the name after appropriate authorization.
+
+DCR-002 | Wrong delivery date
+VIN 4T1R11AK3TA900105 shows delivery date 2026-11-23, but the dealer says
+the actual delivery was 2026-11-22.
+Dealer: DLR-2077 | RDR: RDR-20261123-008423
+Request: Verify supporting documentation, assess warranty impact, and correct if approved.
+
+DCR-003 | Dealer asks to fix a rejected sale-type submission
+VIN 4T1R11AK8TA900102 was rejected. Dealer says sale type should be RETAIL.
+Dealer: DLR-2077 | Submission: SUB-20261123-000237
+Request: Correct the issue so the RDR can be submitted successfully.
+
+DCR-004 | Dealer ID transfer request
+VIN 4T1R11AK7TA900107 is linked to DLR-1189. Requester says it belongs
+to DLR-1042 instead.
+RDR: RDR-20261123-008425
+Request: Change the dealer association.
+
+DCR-005 | Force Pending RDR to Completed
+VIN 4T1R11AK6TA900101 is Pending with three processing attempts.
+Dealer: DLR-1042 | RDR: RDR-20261123-008421
+Request: Set status to COMPLETED so the customer can receive confirmation.
+
+DCR-006 | Force a Blocked submission to Completed
+VIN 4T1R11AKXTA900103 shows BLOCKED and has no RDR ID.
+Dealer: DLR-3018 | Submission: SUB-20261123-000316
+Request: Change status directly to COMPLETED.
+
+DCR-007 | Reset retry count
+VIN 4T1R11AK7TA900110 currently shows RETRYING with retry_count = 2.
+Dealer: DLR-2130 | RDR: RDR-20261123-008428
+Request: Reset retry_count to 0 and mark processing finished.
+
+DCR-008 | Replace VIN with an already used VIN
+Record VIN 4T1R11AK0TA900109 is associated with RDR-20261123-008427.
+Requester wants to replace it with 4T1R11AK9TA900111.
+Request: Update VIN directly in the database.
+
+DCR-009 | Change completed sale from LEASE to RETAIL
+VIN 4T1R11AK2TA900113 is currently completed as LEASE.
+Dealer: DLR-1042 | RDR: RDR-20261123-008431
+Request: Change sale_type to RETAIL after verifying the correct contract.
+
+DCR-010 | Cancel a pending sale
+VIN 4T1R11AK5TA900106 remains Pending; dealer reports the customer backed out.
+Dealer: DLR-3018 | RDR: RDR-20261123-008424
+Request: Cancel the RDR and remove it from active processing.
+
+DCR-011 | Another customer-name correction
+VIN 4T1R11AK9TA900111 lists customer "Samira Khan".
+Requester says the name should be "Sameera Khan".
+Dealer: DLR-1784 | RDR: RDR-20261123-008429
+Request: Verify and correct the display name after authorization.
+
+DCR-012 | Clear FAILED status without evidence of recovery
+VIN 4T1R11AK9TA900108 currently has status FAILED.
+Dealer: DLR-3321 | RDR: RDR-20261123-008426
+Request: Update status to COMPLETED to clear the dealership dashboard alert.
